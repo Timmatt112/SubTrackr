@@ -415,6 +415,13 @@ export class PlanTemplateService {
     }
 
     const resolved = resolvePlan(template, overrides);
+    if (template.pricingModel === 'tiered' && overrides.price !== undefined) {
+      throw new BillingError(
+        BillingErrorCode.INVALID_PLAN,
+        'Tiered template prices are determined by their pricing tiers.',
+        { templateId }
+      );
+    }
     if (resolved.price <= 0) {
       throw new BillingError(
         BillingErrorCode.INVALID_PLAN,
