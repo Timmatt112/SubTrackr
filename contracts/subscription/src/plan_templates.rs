@@ -527,6 +527,9 @@ pub fn instantiate(
 
     let resolved = resolve_plan(&template, &overrides);
     assert!(resolved.price > 0, "Resolved price must be positive");
+    if !template.tiers.is_empty() {
+        assert!(overrides.price.is_none(), "Tiered templates cannot override price");
+    }
 
     let mut analytics = get_analytics(env, storage, template_id);
     analytics.plans_created += 1;

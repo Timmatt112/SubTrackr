@@ -1,6 +1,16 @@
 export { MeteringService, meteringService } from './meteringService';
 export type { UsageMetric, UsageIngestResult, UsageIngestStatus } from './meteringService';
 export { TieredPricingCalculator, buildSimpleTiers } from './tieredPricingCalculator';
+export {
+  InMemoryPlanTemplateRepository,
+  PlanTemplateService,
+  canInstantiate,
+  emptyTemplateAnalytics,
+  quoteTemplate,
+  resolvePlan,
+  validateTemplateDraft,
+  validateTiers,
+} from './planTemplateService';
 export { handleUsageIngestion } from './usageIngestionApi';
 export type { UsageEventPayload, UsageIngestResponse } from './usageIngestionApi';
 export { UsageBillingCloseCron, usageBillingCloseCron } from './usageBillingCloseCron';

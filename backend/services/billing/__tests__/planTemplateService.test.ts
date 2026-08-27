@@ -188,6 +188,12 @@ describe('pricing tiers', () => {
   it('treats negative units as zero', async () => {
     expect((await service.quote(tiered.id, -5)).units).toBe(0);
   });
+
+  it('does not allow a flat override to bypass tier pricing', async () => {
+    await expect(service.instantiate(OWNER, tiered.id, { price: 1 })).rejects.toThrow(
+      /determined by their pricing tiers/i
+    );
+  });
 });
 
 describe('customization', () => {

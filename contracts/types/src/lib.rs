@@ -407,4 +407,19 @@ pub enum StorageKey {
     ChargeCommitment(u64),
     MevAlertCount,
     MevAlert(u64),
+
+    // ── Plan templates ──
+    PlanTemplate(TemplateKey),
+}
+
+/// Namespaced keys used by the plan-template registry.
+#[contracttype]
+#[derive(Clone, Debug, PartialEq)]
+pub enum TemplateKey {
+    Template(u64),
+    ByOwner(Address),
+    Shared,
+    Versions(u64),
+    Analytics(u64),
+    Count,
 }
